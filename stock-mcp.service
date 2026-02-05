@@ -1,0 +1,18 @@
+[Unit]
+Description=Stock Analysis MCP Server (Streamable Mode)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/www/wwwroot/stock-analysis-mcp
+# 指向新的 server_streamable.py，使用原有 venv 环境
+ExecStart=/www/wwwroot/stock-analysis-mcp/venv/bin/python /www/wwwroot/stock-analysis-mcp/server_streamable.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+# 增加打开文件描述符限制 (高并发支持)
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+{
+  "server": {
+    "name": "stock-analyzer",
+    "version": "1.0.0",
+    "description": "股票分析MCP服务器 - 基于date.590.net数据源",
+    "host": "0.0.0.0",
+    "port": 8081
+  },
+  "data_source": {
+    "url": "https://date.590.net",
+    "timeout": 120,
+    "retry_count": 3
+  },
+  "ai": {
+    "enabled": true,
+    "provider": "kimi",
+    "api_key": "sk-kimi-MOG2cS1kwzUS9mOW23U2ccz5DT9jB3Kbl7TyZiY2VDcbhBoZSiRY5gZyahTylEt7",
+    "base_url": "https://api.kimi.com/coding/v1",
+    "model": "kimi-for-coding",
+    "temperature": 0.7,
+    "max_tokens": 4000
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/mcp-server.log"
+  },
+  "auth": {
+    "enabled": false,
+    "api_keys": []
+  }
+}
