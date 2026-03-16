@@ -77,7 +77,9 @@ class StockDataClient:
         """
         try:
             url = f"{self.base_url}/api/generate"
-            payload = {"stock_code": stock_code.strip()}
+            # 确保 stock_code 是字符串类型
+            stock_code = str(stock_code).strip()
+            payload = {"stock_code": stock_code}
 
             logger.info(f"请求股票数据: {stock_code} -> {url}")
 
@@ -228,8 +230,8 @@ async def analyze_stock(
     if ctx:
         await ctx.info(f"正在分析股票: {stock_code}")
 
-    # 标准化股票代码
-    stock_code = stock_code.strip().lower()
+    # 标准化股票代码（确保是字符串类型）
+    stock_code = str(stock_code).strip().lower()
     if not stock_code.startswith(("sh", "sz", "bj")):
         # 自动添加前缀
         if stock_code.startswith(("0", "3")):
@@ -296,6 +298,8 @@ async def get_raw_stock_data(stock_code: str, ctx: Context = None) -> str:
     if not stock_client:
         stock_client = StockDataClient()
 
+    # 确保 stock_code 是字符串类型
+    stock_code = str(stock_code).strip()
     result = await stock_client.get_stock_analysis(stock_code)
 
     if result["success"]:
@@ -325,6 +329,8 @@ async def quick_analysis(stock_code: str, ctx: Context = None) -> str:
     if ctx:
         await ctx.info(f"快速分析: {stock_code}")
 
+    # 确保 stock_code 是字符串类型
+    stock_code = str(stock_code).strip()
     result = await stock_client.get_stock_analysis(stock_code)
 
     if not result["success"]:
@@ -384,7 +390,8 @@ async def batch_analyze(
     """
     global stock_client
 
-    codes = [code.strip() for code in stock_codes.split(",")]
+    # 确保所有股票代码都是字符串类型
+    codes = [str(code).strip() for code in stock_codes.split(",")]
 
     if ctx:
         await ctx.info(f"批量分析 {len(codes)} 只股票")
