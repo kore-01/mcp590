@@ -52,7 +52,9 @@ class StockDataClient:
         """从date.590.net获取股票完整分析数据"""
         try:
             url = f"{self.base_url}/api/generate"
-            payload = {"stock_code": stock_code.strip()}
+            # 确保 stock_code 是字符串类型
+            stock_code = str(stock_code).strip()
+            payload = {"stock_code": stock_code}
 
             logger.info(f"请求股票数据: {stock_code} -> {url}")
 
@@ -167,9 +169,9 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
 
     if name == "analyze_stock":
         stock_code = arguments.get("stock_code", "")
-        
-        # 标准化股票代码
-        stock_code = stock_code.strip().lower()
+
+        # 标准化股票代码（确保是字符串类型）
+        stock_code = str(stock_code).strip().lower()
         if not stock_code.startswith(("sh", "sz", "bj")):
             if stock_code.startswith(("0", "3")):
                 stock_code = f"sz{stock_code}"
@@ -187,6 +189,8 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
 
     elif name == "get_raw_stock_data":
         stock_code = arguments.get("stock_code", "")
+        # 确保 stock_code 是字符串类型
+        stock_code = str(stock_code).strip()
         result = await stock_client.get_stock_analysis(stock_code)
 
         if result["success"]:
@@ -196,6 +200,8 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
 
     elif name == "quick_analysis":
         stock_code = arguments.get("stock_code", "")
+        # 确保 stock_code 是字符串类型
+        stock_code = str(stock_code).strip()
         result = await stock_client.get_stock_analysis(stock_code)
 
         if result["success"]:
@@ -209,7 +215,8 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
 
     elif name == "batch_analyze":
         stock_codes = arguments.get("stock_codes", "")
-        codes = [code.strip() for code in stock_codes.split(",")]
+        # 确保所有股票代码都是字符串类型
+        codes = [str(code).strip() for code in stock_codes.split(",")]
 
         results = []
         for i, code in enumerate(codes, 1):
